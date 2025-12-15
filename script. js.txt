@@ -1,0 +1,35 @@
+let fotos = [
+  "foto1.jpg",
+  "foto2.jpg",
+  "foto3.jpg",
+  "foto4.jpg",
+  "foto5.jpg"
+];
+
+let i = 0;
+const img = document.getElementById("foto");
+
+function entrar() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+}
+
+function proxima() {
+  i++;
+  if (i >= fotos.length) {
+    document.getElementById("final").classList.remove("hidden");
+    i = fotos.length - 1;
+    return;
+  }
+  img.src = fotos[i];
+  img.classList.remove("fade");
+  void img.offsetWidth;
+  img.classList.add("fade");
+}
+
+function anterior() {
+  if (i > 0) {
+    i--;
+    img.src = fotos[i];
+  }
+}
